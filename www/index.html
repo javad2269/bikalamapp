@@ -1276,7 +1276,7 @@ async function loadAllTracksPage(page=1) {
     container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-primary);">در حال بارگذاری...</div>';
     if (pagDiv) pagDiv.innerHTML = '';
     try {
-        const res = await fetch(`get_all_tracks.php?page=${page}&limit=10`, { credentials: 'include' });
+        const res = await fetch(`https://bi-kalam.ir/get_all_tracks.php?page=${page}&limit=10`, { credentials: 'include' });
         const result = await res.json();
         currentTracksPage = result.page;
         totalTracksPages = result.totalPages;
@@ -1320,7 +1320,7 @@ async function loadAllPlaylistsPage(page=1) {
     container.innerHTML = '<div style="text-align:center; padding:20px;">در حال بارگذاری...</div>';
     if (pagDiv) pagDiv.innerHTML = '';
     try {
-        const res = await fetch(`get_all_playlists.php?page=${page}&limit=20`, { credentials: 'include' });
+        const res = await fetch(`https://bi-kalam.ir/get_all_playlists.php?page=${page}&limit=20`, { credentials: 'include' });
         const result = await res.json();
         currentPlaylistsPage = result.page;
         totalPlaylistsPages = result.totalPages;
@@ -1371,7 +1371,7 @@ async function loadAllAlbumsPage(page=1) {
     container.innerHTML = '<div style="text-align:center; padding:20px;">در حال بارگذاری...</div>';
     if (pagDiv) pagDiv.innerHTML = '';
     try {
-        const res = await fetch(`get_all_albums.php?page=${page}&limit=20`, { credentials: 'include' });
+        const res = await fetch(`https://bi-kalam.ir/get_all_albums.php?page=${page}&limit=20`, { credentials: 'include' });
         const result = await res.json();
         currentAlbumsPage = result.page;
         totalAlbumsPages = result.totalPages;
@@ -1422,7 +1422,7 @@ async function loadAllArtistsPage(page=1) {
     container.innerHTML = '<div style="text-align:center; padding:20px;">در حال بارگذاری...</div>';
     if (pagDiv) pagDiv.innerHTML = '';
     try {
-        const res = await fetch(`get_all_artist_playlists.php?page=${page}&limit=20`, { credentials: 'include' });
+        const res = await fetch(`https://bi-kalam.ir/get_all_artist_playlists.php?page=${page}&limit=20`, { credentials: 'include' });
         const result = await res.json();
         currentArtistsPage = result.page;
         totalArtistsPages = result.totalPages;
@@ -1481,7 +1481,7 @@ if (searchInput) {
         searchTimeout = setTimeout(() => {
             searchResultsTitle.style.display = 'block';
             searchResultsList.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-primary);">در حال جستجو...</div>';
-            fetch(`search.php?q=${encodeURIComponent(query)}`, { credentials: 'include' })
+            fetch(`https://bi-kalam.ir/search.php?q=${encodeURIComponent(query)}`, { credentials: 'include' })
                 .then(res=>res.json())
                 .then(items=>{
                     searchResultsList.innerHTML = '';
@@ -1702,7 +1702,7 @@ async function loadUserPlaylists() {
 //     console.log('📦 container:', container);
 //     if (!container) return;
 //     try {
-//         const res = await fetch('get_user_playlists_published.php?limit=10', { credentials: 'include' });
+//         const res = await fetch('https://bi-kalam.ir/get_user_playlists_published.php?limit=10', { credentials: 'include' });
 //         console.log('📨 fetch response status:', res.status);
 //         const data = await res.json();
 //         console.log('📊 data:', data);
@@ -1744,7 +1744,7 @@ async function loadUserPlaylists() {
 //     container.innerHTML = '<div style="color:var(--text-secondary); padding:10px; font-size:13px;">⏳ در حال بارگذاری پلی‌لیست‌های کاربران...</div>';
     
 //     try {
-//         const res = await fetch('get_user_playlists_published.php?limit=10', { credentials: 'include' });
+//         const res = await fetch('https://bi-kalam.ir/get_user_playlists_published.php?limit=10', { credentials: 'include' });
 //         console.log('📨 response status:', res.status);
         
 //         if (!res.ok) {
@@ -1811,7 +1811,7 @@ async function loadUserPlaylists() {
 //     container.innerHTML = '<div style="color:var(--text-secondary); padding:10px; font-size:13px;">⏳ در حال بارگذاری پلی‌لیست‌های کاربران...</div>';
     
 //     try {
-//         const res = await fetch('get_user_playlists_published.php?limit=10', { credentials: 'include' });
+//         const res = await fetch('https://bi-kalam.ir/get_user_playlists_published.php?limit=10', { credentials: 'include' });
 //         console.log('📨 response status:', res.status);
         
 //         if (!res.ok) {
@@ -1884,7 +1884,7 @@ async function loadUserPlaylists() {
 //     container.innerHTML = '<div style="color:var(--text-secondary); padding:10px; font-size:13px;">⏳ در حال بارگذاری پلی‌لیست‌های کاربران...</div>';
     
 //     try {
-//         const res = await fetch('get_user_playlists_published.php?limit=10', { credentials: 'include' });
+//         const res = await fetch('https://bi-kalam.ir/get_user_playlists_published.php?limit=10', { credentials: 'include' });
 //         if (!res.ok) {
 //             throw new Error('HTTP error ' + res.status);
 //         }
@@ -1952,7 +1952,7 @@ async function loadUserPublishedPlaylists() {
     container.innerHTML = '<div style="color:var(--text-secondary); padding:10px; font-size:13px;">⏳ در حال بارگذاری پلی‌لیست‌های کاربران...</div>';
     
     try {
-        const res = await fetch('get_user_playlists_published.php?limit=10', { credentials: 'include' });
+        const res = await fetch('https://bi-kalam.ir/get_user_playlists_published.php?limit=10', { credentials: 'include' });
         if (!res.ok) {
             throw new Error('HTTP error ' + res.status);
         }
@@ -2017,7 +2017,7 @@ async function loadUserPublishedPlaylists() {
 // ============================================================
 async function viewPlaylistDetail(id, name) {
     document.getElementById('playlist-detail-title').innerText = name;
-    const res = await fetch(`get_playlist_tracks.php?id=${id}`, { credentials: 'include' });
+    const res = await fetch(`https://bi-kalam.ir/get_playlist_tracks.php?id=${id}`, { credentials: 'include' });
     const tracks = await res.json();
     const container = document.getElementById('playlist-detail-tracks');
     container.innerHTML = '';
@@ -2641,7 +2641,7 @@ async function loadFilterSection(type, page, listId, paginationId, countBadgeId)
                         
                         // دریافت مسیر از سرور
                         try {
-                            const pathRes = await fetch(`get_track_path.php?id=${trackId}`, { credentials: 'include' });
+                            const pathRes = await fetch(`https://bi-kalam.ir/get_track_path.php?id=${trackId}`, { credentials: 'include' });
                             const pathData = await pathRes.json();
                             
                             if (pathData.path) {
@@ -2684,7 +2684,7 @@ async function loadFilterSection(type, page, listId, paginationId, countBadgeId)
                             // پخش مستقیم با دریافت مسیر
                             const trackId = song.id;
                             try {
-                                const pathRes = await fetch(`get_track_path.php?id=${trackId}`, { credentials: 'include' });
+                                const pathRes = await fetch(`https://bi-kalam.ir/get_track_path.php?id=${trackId}`, { credentials: 'include' });
                                 const pathData = await pathRes.json();
                                 
                                 if (pathData.path) {
