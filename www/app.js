@@ -81,7 +81,7 @@ function toSafeStreamUrl(url) {
     try {
         const u = new URL(url, location.href);
         if (USE_STREAM_PROXY && /(^|\.)dl-bikalam\.ir$/i.test(u.hostname)) {
-            return 'proxy_stream.php?url=' + encodeURIComponent(u.href);
+            return 'https://bi-kalam.ir/proxy_stream.php?url=' + encodeURIComponent(u.href);
         }
         return ensureHttps(u.href);
     } catch (e) {
@@ -190,7 +190,7 @@ async function checkUserStatus() {
     }
 
     try {
-        const res = await fetch('get_user_info.php', { credentials: 'include' });
+        const res = await fetch('https://bi-kalam.ir/get_user_info.php', { credentials: 'include' });
         const data = await res.json();
         
         // به‌روزرسانی متغیر سراسری از پاسخ سرور
@@ -427,7 +427,7 @@ async function downloadTrack(song, event) {
     let trackPath = song.path;
     if (!trackPath && song.id) {
         try {
-            const res = await fetch(`get_track_path.php?id=${song.id}`, { credentials: 'include' });
+            const res = await fetch(`https://bi-kalam.ir/get_track_path.php?id=${song.id}`, { credentials: 'include' });
             const data = await res.json();
             if (data.path) {
                 trackPath = data.path;
@@ -451,7 +451,7 @@ async function downloadTrack(song, event) {
     try {
         let domain = window.location.hostname;
 let fileName = `${song.name || 'track'}-cafebazaar.ir-ir.bi_kalam.twa.mp3`;        fileName = fileName.replace(/[\\/:*?"<>|]/g, '_');
-        const proxyUrl = `proxy_download.php?url=${encodeURIComponent(trackPath)}&filename=${encodeURIComponent(fileName)}`;
+        const proxyUrl = `https://bi-kalam.ir/proxy_download.php?url=${encodeURIComponent(trackPath)}&filename=${encodeURIComponent(fileName)}`;
         ToastMobile('info', 'در حال دانلود...');
         const response = await fetch(proxyUrl, { credentials: 'include' });
         if (!response.ok) {
@@ -581,7 +581,7 @@ window.updateAllFavoriteButtons = updateAllFavoriteButtons;
 
 window.toggleFavorite = async function(itemId, event, itemType = 'track', sourceTable = '') {
     if (event) event.stopPropagation();
-    const userRes = await fetch('get_user_info.php', { credentials: 'include' });
+    const userRes = await fetch('https://bi-kalam.ir/get_user_info.php', { credentials: 'include' });
     const userData = await userRes.json();
     if (userData.status !== 'success') {
         ToastMobile('info', 'لطفاً وارد شوید');
@@ -1437,7 +1437,7 @@ async function loadFeaturedSlider() {
     const container = document.getElementById('slider');
     if (!container) return;
     try {
-        const res = await fetch('get_featured.php', { credentials: 'include' });
+        const res = await fetch('https://bi-kalam.ir/get_featured.php', { credentials: 'include' });
         const items = await res.json();
         if (!items.length) {
             container.innerHTML = '<div style="background:var(--bg-glass); backdrop-filter:blur(12px); height:100%; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); border-radius:var(--radius-lg);">✨ تبلیغات ویژه ✨</div>';
@@ -1708,7 +1708,7 @@ let commentsTotalPages = 1;
 const COMMENTS_PER_PAGE = 5;
 
 async function openCommentModal(itemType, itemId) {
-    const userRes = await fetch('get_user_info.php', { credentials: 'include' });
+    const userRes = await fetch('https://bi-kalam.ir/get_user_info.php', { credentials: 'include' });
     const userData = await userRes.json();
     if (userData.status !== 'success') {
         ToastMobile('warning', 'برای ثبت نظر لطفاً وارد شوید');
@@ -1762,7 +1762,7 @@ async function openCommentModal(itemType, itemId) {
     if (formValues) {
         const { comment, rating } = formValues;
         
-        const csrfRes = await fetch('get_csrf.php', { credentials: 'include' });
+        const csrfRes = await fetch('https://bi-kalam.ir/get_csrf.php', { credentials: 'include' });
         const csrfData = await csrfRes.json();
         const csrfToken = csrfData.token || '';
         
@@ -1780,7 +1780,7 @@ async function openCommentModal(itemType, itemId) {
         });
         
         try {
-            const res = await fetch('comment.php', {
+            const res = await fetch('https://bi-kalam.ir/comment.php', {
                 method: 'POST',
                 body: formData,
                 credentials: 'include'
@@ -1830,7 +1830,7 @@ async function loadComments(itemType, itemId, page = 1) {
     container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-secondary);">در حال بارگذاری نظرات...</div>';
     
     try {
-        const res = await fetch(`get_comments.php?type=${itemType}&id=${itemId}&page=${page}&limit=${COMMENTS_PER_PAGE}`, {
+        const res = await fetch(`https://bi-kalam.ir/get_comments.php?type=${itemType}&id=${itemId}&page=${page}&limit=${COMMENTS_PER_PAGE}`, {
             credentials: 'include'
         });
         const data = await res.json();
@@ -1988,7 +1988,7 @@ async function viewPlaylistDetail(id, name) {
                 formData.append('track_table', table);
                 const csrf = await fetchCSRF();
                 formData.append('csrf_token', csrf);
-                const res = await fetch('remove_from_playlist.php', {
+                const res = await fetch('https://bi-kalam.ir/remove_from_playlist.php', {
                     method: 'POST',
                     body: formData,
                     credentials: 'include'
@@ -2010,7 +2010,7 @@ window.viewPlaylistDetail = viewPlaylistDetail;
 
 async function fetchCSRF() {
     try {
-        const res = await fetch('get_csrf.php', { credentials: 'include', cache: 'no-store' });
+        const res = await fetch('https://bi-kalam.ir/get_csrf.php', { credentials: 'include', cache: 'no-store' });
         const data = await res.json();
         return data.token || '';
     } catch (e) {
@@ -2028,7 +2028,7 @@ window.syncFavoritesFromServer = syncFavoritesFromServer;
 
 async function syncFavoritesFromServer() {
     try {
-        const res = await fetch('get_favorites.php', { credentials: 'include' });
+        const res = await fetch('https://bi-kalam.ir/get_favorites.php', { credentials: 'include' });
         if (!res.ok) {
             // 🟢 اگر سیستم اشتراک غیرفعال است، خطای 403 را نادیده بگیر
             if (res.status === 403 && window.subscriptionSystemEnabled !== false) {
@@ -2287,7 +2287,7 @@ window.requestPlaylistPublish = async function(playlistId, currentCover) {
         Swal.fire({ title: 'در حال ارسال...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
         try {
-            const res = await fetch('submit_playlist.php', {
+            const res = await fetch('https://bi-kalam.ir/submit_playlist.php', {
                 method: 'POST',
                 body: formData,
                 credentials: 'include'
@@ -2459,7 +2459,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
    window.addToPlaylist = async (song, event) => {
     if (event) event.stopPropagation();
-    const res = await fetch('get_user_playlists.php', { credentials: 'include' });
+    const res = await fetch('https://bi-kalam.ir/get_user_playlists.php', { credentials: 'include' });
     if (!res.ok) {
         // 🟢 اگر سیستم اشتراک غیرفعال است، خطای 403 را نادیده بگیر
         if (res.status === 403 && window.subscriptionSystemEnabled !== false) {

@@ -6,7 +6,7 @@ function getNotifyToken() {
 }
 
 function saveTokenToServer(token) {
-    fetch('/save_token.php', {
+    fetch('https://bi-kalam.ir/save_token.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'token=' + encodeURIComponent(token)
