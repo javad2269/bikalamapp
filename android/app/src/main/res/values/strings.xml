@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bi Kalam Music</string>
+    <string name="title_activity_main">Bi Kalam Music</string>
+    <string name="package_name">ir.bi_kalam.twa</string>
+    <string name="custom_url_scheme">ir.bi_kalam.twa</string>
+</resources>

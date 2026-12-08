@@ -1,0 +1,22 @@
+{
+  "name": "bikalam-app",
+  "version": "1.0.0",
+  "description": "Bi Kalam Music App",
+  "main": "index.js",
+  "scripts": {
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "build": "npx cap sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0",
+    "@capgo/capacitor-native-audio": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

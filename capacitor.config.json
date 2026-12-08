@@ -1,0 +1,33 @@
+{
+  "appId": "ir.bi_kalam.twa",
+  "appName": "Bi Kalam Music",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "bi-kalam.ir",
+      "*.bi-kalam.ir",
+      "dl-bikalam.ir",
+      "*.dl-bikalam.ir",
+      "songsara.net",
+      "*.songsara.net",
+      "beelody.com",
+      "*.beelody.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#0a1628",
+      "showSpinner": true,
+      "spinnerColor": "#00e5ff"
+    },
+    "StatusBar": {
+      "style": "light",
+      "backgroundColor": "#0a1628"
+    }
+  }
+}
