@@ -7,32 +7,65 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
       with:
         node-version: '22'
-
-    - name: Install dependencies
-      run: npm ci
-
-    - name: Sync Capacitor
-      run: npx cap sync android
-
-    - name: Setup Java
-      uses: actions/setup-java@v4
+    - run: npm ci
+    - run: npx cap sync android
+    - uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
         java-version: '21'
-
-    - name: Build APK
-      run: cd android && chmod +x ./gradlew && ./gradlew assembleDebug
-
+    - name: Fix Gradle repositories
+      run: |
+        cat > android/settings.gradle << 'SETTINGS'
+        pluginManagement {
+            repositories {
+                google()
+                mavenCentral()
+                gradlePluginPortal()
+            }
+        }
+        dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+            repositories {
+                google()
+                mavenCentral()
+                maven { url 'https://jitpack.io' }
+            }
+        }
+        include ':app'
+        include ':capacitor-android'
+        project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
+        include ':capacitor-app'
+        project(':capacitor-app').projectDir = new File('../node_modules/@capacitor/app/android')
+        include ':capacitor-splash-screen'
+        project(':capacitor-splash-screen').projectDir = new File('../node_modules/@capacitor/splash-screen/android')
+        include ':capacitor-status-bar'
+        project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacitor/status-bar/android')
+        include ':capgo-capacitor-native-audio'
+        project(':capgo-capacitor-native-audio').projectDir = new File('../node_modules/@capgo/capacitor-native-audio/android')
+        include ':capacitor-cordova-android-plugins'
+        project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
+        SETTINGS
+    - name: Build APK with retry
+      run: |
+        cd android
+        for i in 1 2 3; do
+          echo "Build attempt $i..."
+          chmod +x ./gradlew
+          if ./gradlew assembleDebug --no-daemon; then
+            echo "Build succeeded on attempt $i"
+            exit 0
+          fi
+          echo "Waiting 30s before retry..."
+          sleep 30
+        done
+        exit 1
     - name: Upload APK
+      if: success()
       uses: actions/upload-artifact@v4
       with:
         name: bikalam-app-debug
