@@ -3,17 +3,9 @@
   "appName": "Bi Kalam Music",
   "webDir": "www",
   "server": {
-    "androidScheme": "https",
-    "allowNavigation": [
-      "bi-kalam.ir",
-      "*.bi-kalam.ir",
-      "dl-bikalam.ir",
-      "*.dl-bikalam.ir",
-      "songsara.net",
-      "*.songsara.net",
-      "beelody.com",
-      "*.beelody.com"
-    ]
+    "url": "https://bi-kalam.ir",
+    "cleartext": true,
+    "androidScheme": "https"
   },
   "android": {
     "allowMixedContent": true
