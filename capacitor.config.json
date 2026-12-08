@@ -3,7 +3,6 @@
   "appName": "Bi Kalam Music",
   "webDir": "www",
   "server": {
-    "url": "https://bi-kalam.ir",
     "cleartext": true,
     "androidScheme": "https"
   },
