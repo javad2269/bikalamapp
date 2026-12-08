@@ -3,8 +3,6 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
 
 jobs:
   build:
@@ -32,7 +30,7 @@ jobs:
         java-version: '17'
 
     - name: Build APK
-      run: cd android && ./gradlew assembleDebug
+      run: cd android && chmod +x ./gradlew && ./gradlew assembleDebug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
